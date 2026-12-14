@@ -450,7 +450,7 @@ p.no-margin {
 
 .with-shadow,
 .release-cover-image {
-  box-shadow: 2px 5px 5px 5px rgba(0, 0, 0, .13);
+  box-shadow: none;
 }
 
 .release-cover-image {
@@ -1828,4 +1828,9 @@ article .portfolio-grid {
   article .portfolio-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Catalog (front page): wider than the text pages, so the covers are bigger */
+article.catalog {
+  max-width: 1200px;
 }
