@@ -1834,3 +1834,28 @@ article .portfolio-grid {
 article.catalog {
   max-width: 1200px;
 }
+
+/* Links without boxes: buttons look like plain text links, no hover background */
+.button,
+.cover-button {
+  border: none;
+  border-bottom: 1px dotted var(--link-color);
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+
+a:hover,
+a:focus,
+.button:hover,
+.cover-button:hover,
+.buy-button:hover {
+  background-color: transparent;
+  color: var(--link-hover-color);
+}
+
+.series-container {
+  border: none;
+  padding: 0;
+}
