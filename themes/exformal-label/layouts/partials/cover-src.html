@@ -1,0 +1,24 @@
+{{- /*
+Returns the URL of a release's cover image.
+
+  1. .Params.cover (or .Params.images): a file in assets/, resized to "width" (never enlarged)
+  2. .Params.coverurl: an image on another website, used as-is
+  3. the theme's default cover
+
+@example {{ $src := partial "cover-src.html" (dict "page" . "width" 800) }}
+*/ -}}
+{{- $p := .page -}}
+{{- $w := .width | default 800 -}}
+{{- $src := "" -}}
+{{- with $p.Params.cover | default $p.Params.images -}}
+  {{- with resources.Get . -}}
+    {{- if gt .Width $w -}}
+      {{- $src = (.Resize (printf "%dx" $w)).RelPermalink -}}
+    {{- else -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $src }}{{ with $p.Params.coverurl }}{{ $src = . }}{{ end }}{{ end -}}
+{{- if not $src }}{{ $src = "covers/default.png" | relURL }}{{ end -}}
+{{- return $src -}}

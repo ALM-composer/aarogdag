@@ -1,0 +1,66 @@
+{{ define "main" }}
+<article>
+
+  {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+  {{ $dateHuman := .Date | time.Format ":date_long" }}
+  <time datetime="{{ $dateMachine }}"></time>
+
+
+  <!-- Only show date if the content type is not "page" -->
+  {{ $showDate := .Params.showDate | default true }}
+  {{ if and $showDate (ne .Type "page") }}
+  <p class="newsdate no-margin">{{ $dateHuman }}</p>
+  {{ end }}
+
+  <!-- only show title if it is allowed in the front matter -->
+  {{ if .Params.showTitle }}
+  <h1>{{ .Title }}</h1>
+  {{ end }}
+
+  {{ if .Params.subTitle }}
+  <p class="subtitle">{{ .Params.subTitle }}</p>
+  {{ end }}
+
+  <p class="single-portfolio-desc">{{ .Params.description }}</p>
+
+  <section>
+    <figure>
+      {{ $image := resources.Get .Params.cover }}
+      {{ if $image }}
+      {{ $resized := $image.Resize "1000x" }}
+
+      {{/* If there is a coverlink parameter in the page front matter, wrap it in a link */}}
+
+      {{ if .Params.coverlink }}
+      <a href="{{ .Params.coverlink }}">
+        <img class="release-cover-image" src="{{ $resized.Permalink }}" alt="Cover image for {{ .Title }}">
+      </a>
+      {{ else }}
+      <img class="release-cover-image" src="{{ $resized.Permalink }}" alt="Cover image for {{ .Title }}">
+      {{ end }}
+      {{ end }}
+
+      {{/* If there is a caption for the photo in the caption-key of the page, use that: */}}
+      {{with $.Params.caption}}
+      <figcaption class="portfolio-single-cover-caption">{{ . }}</figcaption>
+      {{end}}
+
+    </figure>
+
+    <!-- Additional links -->
+    {{ range .Params.additionalLinks }}
+    <div class="cover-button-container portfolio-single-button">
+      <a class="no-underline button" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+    </div>
+    {{ end }}
+
+  </section>
+
+
+  {{ .Content }}
+
+  {{/* tags */}}
+  {{ range .Params.tags }} #{{ . }} {{ end }}
+
+</article>
+{{ end }}

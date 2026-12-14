@@ -1,0 +1,6 @@
+{{ $artistnamelink := .|lower }}
+{{ $artistnamelink := replace $artistnamelink " " "-" }}
+{{ $artistnamelink := replace $artistnamelink "&" "and" }}
+<a class="no-underline" aria-label="Read more about {{ . }}" href="{{ printf "artists/%s/" $artistnamelink | relURL }}">
+  {{ . }}
+</a>

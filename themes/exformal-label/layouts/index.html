@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{/*
+  Home page.
+  site params:
+    featuredPostTitle            = "Some page title"  # its content is shown first
+    showReleasesGridOnFrontPage  = true               # latest releases below
+    frontPageReleaseCount        = 9                  # how many (0 = all)
+*/}}
+
+{{ with site.Params.featuredPostTitle }}
+  {{ range where site.RegularPages "Title" . }}
+  <article>{{ .Content }}</article>
+  {{ end }}
+{{ end }}
+
+<article>
+  {{ with .Content }}<section>{{ . }}</section>{{ end }}
+
+  {{ if site.Params.showReleasesGridOnFrontPage }}
+  <section>
+    {{ partial "label-grid.html" (dict "pages" site.RegularPages "limit" site.Params.frontPageReleaseCount) }}
+  </section>
+  {{ end }}
+</article>
+{{ end }}

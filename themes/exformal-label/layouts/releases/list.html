@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{/*
+  Record-label catalogue in the portfolio style.
+
+  Front matter options for content/releases/_index.md:
+    showTitle = true            # show the page title
+    featured  = "Release title" # show this release large at the top
+*/}}
+
+<article>
+  {{ if .Params.showTitle }}
+  <h1 class="portfolio-title">{{ .Title }}</h1>
+  {{ end }}
+
+  {{ $featured := false }}
+  {{ with .Params.featured }}
+    {{ with where $.Pages "Title" . }}{{ $featured = index . 0 }}{{ end }}
+  {{ end }}
+
+  {{ with $featured }}
+  {{ $year := .Params.year | default .Params.releaseyear | default (.Date.Format "2006") }}
+  <section class="featured">
+    <a href="{{ .RelPermalink }}">
+      <div class="featured-image">
+        <img src="{{ partial "cover-src.html" (dict "page" . "width" 1200) }}" class="zoom-on-hover" alt="Cover of {{ .Title }}">
+      </div>
+    </a>
+
+    <a href="{{ .RelPermalink }}">
+      <h3>{{ with .Params.releaseartist }}{{ . }} — {{ end }}{{ .Title }} ({{ $year }})</h3>
+    </a>
+
+    {{ with .Params.description | default .Params.releasecattext }}
+    <p class="portfolio-grid-description">{{ . }}</p>
+    {{ end }}
+
+    <a href="{{ .RelPermalink }}" class="button">Read more</a>
+  </section>
+  {{ end }}
+
+  {{ .Content }}
+</article>
+
+<section>
+  {{ partial "label-grid.html" (dict "pages" .Pages "exclude" $featured) }}
+</section>
+{{ end }}

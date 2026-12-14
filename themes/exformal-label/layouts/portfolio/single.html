@@ -1,0 +1,131 @@
+{{ define "main" }}
+<main>
+  <article>
+
+    <span class="single-portfolio-categories">
+      <p class="no-margin">
+        {{ delimit .Params.categories " | " }}
+      </p>
+
+      {{/* {{if .Params.longterm }} */}}
+      {{/* <span class="single-portfolio-longterm small-text"> */}}
+        {{/* (Part of the longterm project '<a href="/longterm/{{ .Params.longterm|urlize}}">{{.Params.longterm }}</a>')
+        */}}
+        {{/* </span> */}}
+      {{/* {{end}} */}}
+
+    </span>
+
+    <header>
+      <h1 class="portfolio-title">{{ .Title }} ({{ .Params.year }})</h1>
+    </header>
+
+    <p class="single-portfolio-desc">{{ .Params.description }}</p>
+
+    <section>
+      <figure>
+        {{ $image := resources.Get .Params.cover }}
+        {{ if $image }}
+        {{ $resized := $image.Resize "1000x" }}
+
+        {{/* If there is a coverlink parameter in the page front matter, wrap it in a link */}}
+
+        {{ if .Params.coverlink }}
+        <a href="{{ .Params.coverlink }}">
+          <img class="release-cover-image" src="{{ $resized.Permalink }}" alt="Cover image for {{ .Title }}">
+        </a>
+        {{ else }}
+        <img class="release-cover-image" src="{{ $resized.Permalink }}" alt="Cover image for {{ .Title }}">
+        {{ end }}
+        {{ else }}
+        <img class="release-cover-image" src="{{ "covers/default.png" | relURL }}" alt="Cover image for {{ .Title }}">
+        {{ end }}
+
+        {{/* If there is a caption for the photo in the caption-key of the page, use that: */}}
+        {{with $.Params.caption}}
+        <figcaption class="portfolio-single-cover-caption">{{ . }}</figcaption>
+        {{end}}
+
+      </figure>
+
+      <!-- Additional links -->
+      {{ range .Params.additionalLinks }}
+      <div class="cover-button-container portfolio-single-button">
+        <a class="no-underline button" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+      </div>
+      {{ end }}
+
+
+
+
+
+    </section>
+
+    <section>
+      {{ .Content }}
+    </section>
+
+    {{/* More */}}
+    <section>
+
+      {{/* tags */}}
+      <p class="tags">
+        {{ range .Params.tags }} #{{ . }} {{ end }}
+      </p>
+
+{{/* long term project */}}
+      {{ $pages := where .Site.RegularPages "Type" "portfolio" }}
+      {{ if $pages }}
+
+      {{/* Longterm project */}}
+      {{ $longterms := .Params.longterm }}
+{{ $page := . }}
+{{ if $longterms }}
+  {{ if eq (printf "%T" $longterms) "string" }}
+    {{ $longterms = slice $longterms }}
+  {{ end }}
+  {{ range $longterm := $longterms }}
+    {{ $longtermURL := $page.Site.GetPage (printf "longterm/%s" $longterm | urlize) }}
+    <section class="bordered-box">
+      <h3>Part of longterm project <i><a href="{{ $longtermURL.Permalink }}">{{ $longtermURL.Title }}</a></i></h3>
+
+      {{ $longtermCover := $longtermURL.Params.cover }}
+      {{ $longtermCoverRes := resources.Get $longtermCover }}
+{{ if $longtermCoverRes }}
+  {{ $longtermCoverResized := $longtermCoverRes.Resize "1200x" }}
+  <figure>
+    <a href="/longterm/{{ $longterm | urlize }}">
+      <img class="longterm-cover-image" src="{{ $longtermCoverResized.Permalink }}" alt="Cover image for {{ $longterm }}">
+    </a>
+  </figure>
+{{ end }}
+{{ if $longtermURL }}
+        <p class="longterm-desc ">{{ $longtermURL.Params.description }}</p>
+      {{ end }}
+      <div class="cover-button-container portfolio-single-button">
+        <a class="no-underline button" href="/longterm/{{ $longterm | urlize }}">Read more</a>
+      </div>
+    </section>
+  {{ end }}
+{{ else }}
+{{/* delimiter */}}
+      <hr>
+
+{{ end }}
+
+
+
+      {{/* more stuff */}}
+      {{ partial "portfolio-grid.html" (dict "type" "portfolio" "pages" $pages) }}
+
+      {{end}}
+
+
+
+
+    </section>
+
+  </article>
+
+</main>
+{{ end }}

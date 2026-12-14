@@ -1,0 +1,32 @@
+<!-- footer content -->
+<!-- Only show footer if not homepage -->
+{{/* {{ if not .IsHome }} */}}
+
+<div class="small-text site-footer">
+
+  {{/* if footerText is defined in the site, use that text */}}
+  {{ if .Site.Params.footerText }}
+  <p>{{ .Site.Params.footerText }}</p>
+  <br>
+  {{ end }}
+
+  <p>&copy; {{ now.Format "2006" }} {{ .Site.Title }}. All Rights Reserved.</p>
+  <br>
+  <p><a href="https://github.com/madskjeldgaard/exformal-hugo-theme" target="_blank" rel="noopener">Open source web design by Mads Kjeldgaard</a> / <a href="https://hyaline-systems.codeberg.page">hyaline-systems.codeberg.page</a>.
+  </p>
+
+
+  {{/* RSS */}}
+  {{ with .OutputFormats.Get "rss" -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+  <br>
+  <p>
+  <a href="{{ .Permalink }}" target="_blank" rel="noopener">Click here for RSS feed.</a>
+  </p>
+
+  {{ end -}}
+
+  <ul class="footer-links">{{partial "socials.html"}}</ul>
+
+</div>
+{{/* {{ end }} */}}

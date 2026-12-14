@@ -1,0 +1,40 @@
+{{- /* Tracklist, credits and metadata for a release. Each block appears only if it has entries. */ -}}
+{{- $p := .Params -}}
+{{- if or $p.tracklist $p.credits $p.metadata $p.releasedate $p.series }}
+<section class="metadata-block bordered-box">
+
+  {{- with $p.tracklist }}
+  <div class="table">
+    <div class="row metadata-header"><div class="cell">Tracklist</div></div>
+    {{- range . }}
+    <div class="row"><div class="cell">{{ . }}</div></div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if or $p.credits $p.releasedate $p.series }}
+  <div class="table">
+    <div class="row metadata-header"><div class="cell">Credits</div></div>
+    {{- range $p.credits }}
+    <div class="row"><div class="cell">{{ . }}</div></div>
+    {{- end }}
+    {{- with $p.releasedate }}
+    <div class="row"><div class="cell">Release date: {{ . }}</div></div>
+    {{- end }}
+    {{- with $p.series }}
+    <div class="row"><div class="cell">Series: {{ . | lower }}</div></div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- with $p.metadata }}
+  <div class="table">
+    <div class="row metadata-header"><div class="cell">Details</div></div>
+    {{- range . }}
+    <div class="row"><div class="cell">{{ . }}</div></div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+</section>
+{{- end }}
