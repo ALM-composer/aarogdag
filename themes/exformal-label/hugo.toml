@@ -1,4 +1,0 @@
-# Theme requirements. Site settings live in the site's own hugo.toml.
-[module.hugoVersion]
-  extended = true
-  min = "0.140.0"
