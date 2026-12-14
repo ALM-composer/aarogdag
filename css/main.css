@@ -1096,14 +1096,22 @@ article .portfolio-grid {
   /* Initially hidden */
 }
 
-.image-wrapper:hover .alt-image {
-  opacity: 1;
-  /* Show alt-image on hover */
+/* Hover: the cover zooms in slightly inside its square frame */
+.image-wrapper.zoom-on-hover:hover {
+  transform: none;
 }
 
-.image-wrapper:hover .base-image {
-  opacity: 0;
-  /* Hide base-image on hover */
+.image-wrapper img,
+.image-wrapper .base-image {
+  transition: transform 0.5s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.image-wrapper:hover img {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-wrapper:hover img { transform: none; }
 }
 
 .image-wrapper.has-alt-image .base-image,
