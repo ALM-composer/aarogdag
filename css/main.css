@@ -1,3 +1,60 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-300-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins/poppins-latin-600-italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* :root { */
 /*   --data-font: {{ }} */
 /* } */
@@ -1875,4 +1932,182 @@ a:focus,
 /* Space between the cover and the text under it */
 .portfolio-item .portfolio-description {
   margin-top: 1.25em;
+}
+
+/* Poppins everywhere (except the icon font) */
+html body,
+html body *:not(.fa):not(.fab):not(.fas):not(.far):not([class*="fa-"]) {
+  font-family: "Poppins", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+body {
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.site-title,
+nav a {
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Background video on the front page (body class="has-bg-video") */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 1;               /* how strong the video shows: 0 = invisible, 1 = full */
+  pointer-events: none;
+}
+
+body.has-bg-video,
+body.has-bg-video article,
+body.has-bg-video .portfolio-grid-description {
+  background-color: transparent;
+}
+
+body.has-bg-video {
+  background-color: var(--background-color);
+}
+
+body.has-bg-video .bg-video ~ * {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video { display: none; }
+}
+
+/* Darker description text so it stays readable over the video */
+body.has-bg-video .portfolio-grid-description {
+  color: var(--text-color);
+}
+
+/* White background behind the text on top of the video */
+body.has-bg-video .portfolio-description,
+body.has-bg-video span.list-portfolio-categories,
+body.has-bg-video header .site-title,
+body.has-bg-video header nav a,
+body.has-bg-video .hamburger-menu,
+body.has-bg-video footer p {
+  background-color: #fff;
+}
+
+body.has-bg-video .portfolio-description {
+  padding: 0.8em 1em 0.2em;
+  width: 95%;               /* same width as the cover above it */
+  box-sizing: border-box;
+}
+
+body.has-bg-video span.list-portfolio-categories,
+body.has-bg-video header .site-title,
+body.has-bg-video header nav a {
+  padding: 0.15em 0.4em;
+}
+
+body.has-bg-video footer p {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+}
+
+/* Still image shown while the background video loads */
+.bg-video {
+  background: url("../video/poster-tall.jpg") center / cover no-repeat;
+}
+
+@media (orientation: landscape) {
+  .bg-video {
+    background-image: url("../video/poster-wide.jpg");
+  }
+}
+
+/* Front page: white text on black behind the text (over the video) */
+body.has-bg-video .portfolio-description,
+body.has-bg-video span.list-portfolio-categories,
+body.has-bg-video header .site-title,
+body.has-bg-video header nav a,
+body.has-bg-video .hamburger-menu,
+body.has-bg-video footer p {
+  background-color: #000;
+  color: #fff;
+}
+
+body.has-bg-video .portfolio-description a,
+body.has-bg-video .portfolio-description h4,
+body.has-bg-video .portfolio-grid-description,
+body.has-bg-video footer p a {
+  color: #fff;
+}
+
+body.has-bg-video a:hover,
+body.has-bg-video a:focus,
+body.has-bg-video .portfolio-description a:hover h4 {
+  color: #ccc;
+}
+
+body.has-bg-video .portfolio-description a,
+body.has-bg-video header .site-title,
+body.has-bg-video footer p a {
+  border-bottom-color: #fff;
+}
+
+body.has-bg-video .hamburger-menu div {
+  background-color: #fff;
+}
+
+body.has-bg-video .site-footer,
+body.has-bg-video footer {
+  background-color: transparent;
+}
+
+body.has-bg-video .footer-links a {
+  display: inline-block;
+  background-color: #000;
+  color: #fff;
+  padding: 0.3em 0.5em;
+}
+
+/* Front page colours, taken from the flag video (option B "Earth"):
+   dark warm brown behind the text, light cream text */
+body.has-bg-video {
+  --video-text-bg: rgba(43, 29, 22, 0.8);   /* brown, 80% solid: lower the last number for more see-through */
+  --video-text: #f6eee4;
+  --video-text-hover: #e6d2bd;
+}
+
+body.has-bg-video .portfolio-description,
+body.has-bg-video span.list-portfolio-categories,
+body.has-bg-video header .site-title,
+body.has-bg-video header nav a,
+body.has-bg-video .hamburger-menu,
+body.has-bg-video footer p,
+body.has-bg-video .footer-links a {
+  background-color: var(--video-text-bg);
+  color: var(--video-text);
+}
+
+body.has-bg-video .portfolio-description a,
+body.has-bg-video .portfolio-description h4,
+body.has-bg-video .portfolio-grid-description,
+body.has-bg-video footer p a {
+  color: var(--video-text);
+  border-bottom-color: var(--video-text);
+}
+
+body.has-bg-video header .site-title {
+  border-bottom-color: var(--video-text);
+}
+
+body.has-bg-video a:hover,
+body.has-bg-video a:focus,
+body.has-bg-video .portfolio-description a:hover h4 {
+  color: var(--video-text-hover);
+}
+
+body.has-bg-video .hamburger-menu div {
+  background-color: var(--video-text);
 }

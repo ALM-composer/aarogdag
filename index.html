@@ -50,7 +50,12 @@
 
 	<meta name="generator" content="Hugo 0.172.1">
 </head>
-<body>
+<body class="has-bg-video">
+  <!-- Background video: turned (landscape) on wide screens, upright on phones -->
+  <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="video/flag-loop-wide.mp4" type="video/mp4" media="(orientation: landscape)">
+    <source src="video/flag-loop-tall.mp4" type="video/mp4">
+  </video>
   <header>
 
   <a href="./" class="site-title" title="Home">År &amp; Dag</a>
@@ -183,7 +188,7 @@ $(document).ready(function() {
 
   <div class="portfolio-item">
 
-    <span class="list-portfolio-categories single-portfolio-categories small-text">Cassette Tape | AD11
+    <span class="list-portfolio-categories single-portfolio-categories small-text">Cassette Tape | AD15
     </span>
 
     <a href="./releases/fantasia-live/" aria-label="Anders Lauge Meldgaard – Art of Playing the Fantasia – Live">
