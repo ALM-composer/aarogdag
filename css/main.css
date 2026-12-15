@@ -2133,3 +2133,12 @@ header a.site-logo img {
 header a.site-logo:hover img {
   opacity: 0.6;
 }
+
+/* Space between the top of the window and the logo/menu boxes */
+header {
+  padding-top: 33px;
+}
+
+@media (max-width: 600px) {
+  header { padding-top: 20px; }
+}
