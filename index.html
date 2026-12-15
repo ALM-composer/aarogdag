@@ -443,5 +443,22 @@ $(document).ready(function() {
 </div>
 
   </footer>
+<script>
+  // Restart the background video when the page is shown again
+  // (Safari pauses it when you come back with the Back button).
+  (function () {
+    var v = document.querySelector('.bg-video');
+    if (!v) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function play() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    window.addEventListener('pageshow', play);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) play();
+    });
+  })();
+</script>
 </body>
 </html>
