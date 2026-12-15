@@ -2071,12 +2071,12 @@ body.has-bg-video .footer-links a {
   padding: 0.3em 0.5em;
 }
 
-/* Front page colours, taken from the flag video (option B "Earth"):
+/* Front page colours: black text on white over the flag video
    dark warm brown behind the text, light cream text */
 body.has-bg-video {
-  --video-text-bg: rgba(43, 29, 22, 0.8);   /* brown, 80% solid: lower the last number for more see-through */
-  --video-text: #f6eee4;
-  --video-text-hover: #e6d2bd;
+  --video-text-bg: #ffffff;   /* background behind the text: white */
+  --video-text: #111111;      /* text: black */
+  --video-text-hover: #666666;
 }
 
 body.has-bg-video .portfolio-description,
@@ -2110,4 +2110,26 @@ body.has-bg-video .portfolio-description a:hover h4 {
 
 body.has-bg-video .hamburger-menu div {
   background-color: var(--video-text);
+}
+
+/* Logo in the top left corner (replaces the text title).
+   Same size as the menu boxes: 24px tall, same padding */
+header a.site-logo,
+body.has-bg-video header a.site-logo {
+  display: inline-block;
+  border-bottom: none;
+  padding: 0.15em 0.4em;
+  line-height: 0;
+  font-size: 14px;
+}
+
+header a.site-logo img {
+  height: 20px;
+  width: auto;
+  display: block;
+  margin: 0;
+}
+
+header a.site-logo:hover img {
+  opacity: 0.6;
 }
