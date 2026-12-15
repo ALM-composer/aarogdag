@@ -1859,3 +1859,20 @@ a:focus,
   border: none;
   padding: 0;
 }
+
+/* Cover frame is exactly the size of the cover, so the hover zoom stays inside it */
+.portfolio-item .image-wrapper {
+  width: 95%;
+  padding-top: 95%;
+  overflow: hidden;
+}
+
+.portfolio-item .image-wrapper img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Space between the cover and the text under it */
+.portfolio-item .portfolio-description {
+  margin-top: 1.25em;
+}

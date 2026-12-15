@@ -14,15 +14,9 @@ Ready-made web pages. Nothing needs to be built: what you upload is what people 
 
 ## Cover images
 
-The covers are still loaded from the old website. Before the old site is closed, copy them
-into this site once. On a Mac, open Terminal, go to this folder and run:
-
-```bash
-bash get-covers.sh
-```
-
-This puts the covers in `images/` and updates the pages. Then upload the `images` folder
-and the changed `.html` files to GitHub.
+The covers live in a folder called `images` at the top level (next to `index.html`),
+one file per release, named after its folder in `releases`, e.g. `images/spirit.jpg`.
+A new release's cover goes there too.
 
 ## Where things are
 
@@ -48,5 +42,4 @@ change the text between the tags, and save/commit. The site updates within a min
    paste it at the top of the list, and change its link (`./releases/new-record/`), cover,
    title and description.
 
-Release pages also have a "More releases" list at the bottom; adding the new release there
-is optional. Or just send the release details to Claude and ask for the updated files.
+Or just send the release details to Claude and ask for the updated files.
